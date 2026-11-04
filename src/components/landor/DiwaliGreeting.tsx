@@ -162,17 +162,17 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
     };
 
     const burst = (x: number, y: number, color: string) => {
-      const count = isSmall ? 44 : 78;
+      const count = isSmall ? 55 : 90;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
-        const speed = 2 + Math.random() * 3.4;
+        const speed = 2.2 + Math.random() * 3.6;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 0,
-          maxLife: 55 + Math.random() * 35,
+          maxLife: 42 + Math.random() * 28,
           color: Math.random() < 0.75 ? color : COLORS[Math.floor(Math.random() * COLORS.length)] ?? "#FFD54A",
           size: 1.4 + Math.random() * 2.2,
         });
@@ -219,16 +219,23 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
         p.life++;
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.028; // gentle gravity
-        p.vx *= 0.985;
-        p.vy *= 0.985;
+        p.vy += 0.026; // gentle gravity
+        p.vx *= 0.968;
+        p.vy *= 0.968;
         const alpha = 1 - p.life / p.maxLife;
         if (alpha <= 0 || particles.length > MAX_PARTICLES) {
           particles.splice(i, 1);
           continue;
         }
-        ctx.globalAlpha = alpha;
+        const twinkle = 0.75 + 0.25 * Math.sin(p.life * 0.5 + p.x);
+        // soft glow halo
+        ctx.globalAlpha = alpha * 0.25 * twinkle;
         ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        // bright core
+        ctx.globalAlpha = alpha * twinkle;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
