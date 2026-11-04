@@ -156,7 +156,7 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
         x: w * (0.15 + Math.random() * 0.7),
         y: h + 10,
         vy: -(h * 0.011 + Math.random() * h * 0.004),
-        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        color: COLORS[Math.floor(Math.random() * COLORS.length)] ?? "#FFD54A",
         targetY: h * (0.16 + Math.random() * 0.3),
       });
     };
@@ -173,7 +173,7 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
           vy: Math.sin(angle) * speed,
           life: 0,
           maxLife: 55 + Math.random() * 35,
-          color: Math.random() < 0.75 ? color : COLORS[Math.floor(Math.random() * COLORS.length)],
+          color: Math.random() < 0.75 ? color : COLORS[Math.floor(Math.random() * COLORS.length)] ?? "#FFD54A",
           size: 1.2 + Math.random() * 1.8,
         });
       }
