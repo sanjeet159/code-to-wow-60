@@ -234,7 +234,7 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
       }
 
       // diyas
-      diyas.forEach((d, i) => {
+      diyas.forEach((d: Diya, i: number) => {
         d.x += Math.sin(t * 0.0012 + i) * d.speed * 0.4;
         drawDiya(ctx, d, t + i * 400);
       });
