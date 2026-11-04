@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import React, { useEffect, type ReactNode, Suspense, lazy } from "react";
 const LeadPopup = lazy(() => import("@/components/landor/LeadPopup").then(m => ({ default: m.LeadPopup })));
+const DiwaliGreeting = lazy(() => import("@/components/landor/DiwaliGreeting").then(m => ({ default: m.default })));
 
 import appCss from "../styles.css?url";
 
@@ -131,6 +132,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <Suspense fallback={null}>
+        <DiwaliGreeting />
+      </Suspense>
       <Suspense fallback={null}>
         <LeadPopup />
       </Suspense>
