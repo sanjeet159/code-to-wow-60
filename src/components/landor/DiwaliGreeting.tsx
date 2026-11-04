@@ -119,8 +119,8 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
     let h = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const isSmall = window.innerWidth < 640;
-    const MAX_PARTICLES = isSmall ? 260 : 520;
-    const ROCKET_EVERY = isSmall ? 950 : 650;
+    const MAX_PARTICLES = isSmall ? 320 : 700;
+    const ROCKET_EVERY = isSmall ? 750 : 480;
 
     const rockets: Rocket[] = [];
     const particles: Particle[] = [];
@@ -162,10 +162,10 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
     };
 
     const burst = (x: number, y: number, color: string) => {
-      const count = isSmall ? 34 : 60;
+      const count = isSmall ? 44 : 78;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
-        const speed = 1.6 + Math.random() * 2.6;
+        const speed = 2 + Math.random() * 3.4;
         particles.push({
           x,
           y,
@@ -174,13 +174,15 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
           life: 0,
           maxLife: 55 + Math.random() * 35,
           color: Math.random() < 0.75 ? color : COLORS[Math.floor(Math.random() * COLORS.length)] ?? "#FFD54A",
-          size: 1.2 + Math.random() * 1.8,
+          size: 1.4 + Math.random() * 2.2,
         });
       }
     };
 
     launch();
     launch();
+    launch();
+    window.setTimeout(launch, 500);
 
     let lastLaunch = 0;
     const start = performance.now();
