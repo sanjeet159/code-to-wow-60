@@ -120,7 +120,7 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const isSmall = window.innerWidth < 640;
     const MAX_PARTICLES = isSmall ? 320 : 700;
-    const ROCKET_EVERY = isSmall ? 750 : 480;
+    const ROCKET_EVERY = isSmall ? 700 : 420;
 
     const rockets: Rocket[] = [];
     const particles: Particle[] = [];
@@ -162,10 +162,10 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
     };
 
     const burst = (x: number, y: number, color: string) => {
-      const count = isSmall ? 55 : 90;
+      const count = isSmall ? 60 : 100;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
-        const speed = 2.2 + Math.random() * 3.6;
+        const speed = 2.4 + Math.random() * 2.8;
         particles.push({
           x,
           y,
@@ -174,7 +174,7 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
           life: 0,
           maxLife: 42 + Math.random() * 28,
           color: Math.random() < 0.75 ? color : COLORS[Math.floor(Math.random() * COLORS.length)] ?? "#FFD54A",
-          size: 1.4 + Math.random() * 2.2,
+          size: 1.8 + Math.random() * 2.2,
         });
       }
     };
@@ -220,8 +220,8 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
         p.x += p.vx;
         p.y += p.vy;
         p.vy += 0.026; // gentle gravity
-        p.vx *= 0.968;
-        p.vy *= 0.968;
+        p.vx *= 0.955;
+        p.vy *= 0.955;
         const alpha = 1 - p.life / p.maxLife;
         if (alpha <= 0 || particles.length > MAX_PARTICLES) {
           particles.splice(i, 1);
@@ -229,10 +229,10 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
         }
         const twinkle = 0.75 + 0.25 * Math.sin(p.life * 0.5 + p.x);
         // soft glow halo
-        ctx.globalAlpha = alpha * 0.25 * twinkle;
+        ctx.globalAlpha = alpha * 0.35 * twinkle;
         ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * 2.6, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
         ctx.fill();
         // bright core
         ctx.globalAlpha = alpha * twinkle;
