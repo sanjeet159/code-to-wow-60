@@ -197,6 +197,7 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
       // rockets
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
+        if (!r) continue;
         r.y += r.vy;
         r.vy *= 0.995;
         ctx.fillStyle = "rgba(255,214,110,0.9)";
@@ -212,6 +213,7 @@ function DiwaliOverlay({ onDone }: { onDone: () => void }) {
       // particles
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
+        if (!p) continue;
         p.life++;
         p.x += p.vx;
         p.y += p.vy;
