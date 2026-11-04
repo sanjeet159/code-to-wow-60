@@ -133,6 +133,9 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Suspense fallback={null}>
+        <DiwaliGreeting />
+      </Suspense>
+      <Suspense fallback={null}>
         <LeadPopup />
       </Suspense>
     </QueryClientProvider>
