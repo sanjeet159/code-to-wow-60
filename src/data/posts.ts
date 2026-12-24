@@ -13,8 +13,18 @@ import blog1 from "@/assets/blog-1.jpg";
 import pride from "@/assets/pride.jpeg";
 import servicesPlots from "@/assets/services-plots.jpg";
 import project1Atlantis from "@/assets/project-1-atlantis.jpg";
+import servicesCommercial from "@/assets/services-commercial.jpg";
 
-export type PostSection = { heading: string; body: string[]; list?: string[] };
+export type PostSection = {
+  heading: string;
+  body: string[];
+  list?: string[];
+  subsections?: { heading: string; body: string[] }[];
+  table?: { headers: string[]; rows: string[][] };
+};
+
+export type PostFaq = { question: string; answer: string };
+export type PostInternalLink = { kind: "listings" | "area" | "contact"; label: string };
 
 export type Post = {
   slug: string;
@@ -33,6 +43,9 @@ export type Post = {
   author: string;
   avatar: string;
   sections: PostSection[];
+  faqs?: PostFaq[];
+  internalLinks?: PostInternalLink[];
+  closingCta?: string;
 };
 
 export const POSTS: Post[] = [
@@ -872,6 +885,142 @@ export const POSTS: Post[] = [
         ],
       },
     ],
+  },
+  {
+    slug: "porwal-road-commercial-shops-offices-guide",
+    img: servicesCommercial,
+    cat: "Commercial property guide",
+    date: "Porwal Road, Lohegaon",
+    readTime: "7 min read",
+    title: "Shops and Offices on Porwal Road, Lohegaon: Rent, Footfall and Lease Terms",
+    keyword: "shop for rent Porwal Road, commercial property Lohegaon, office space Porwal Road Pune",
+    metaTitle: "Porwal Road Shops & Offices: Rent and Lease Guide",
+    metaDescription:
+      "Compare shops, showrooms and office space on Porwal Road, Lohegaon. Check footfall, [RENT RANGE] per sq ft, lease clauses and site-visit essentials.",
+    excerpt:
+      "A practical guide to comparing shop, showroom and office space on Porwal Road: how to assess footfall, compare rent quotes and review lease terms before signing.",
+    author: "Home Craft desk",
+    avatar: "/favicon.png",
+    sections: [
+      {
+        heading: "Is Porwal Road right for your commercial space?",
+        body: [
+          "Porwal Road in Lohegaon can suit businesses that want to serve nearby residents, visitors and people travelling through the area. But a road name alone does not tell you whether a particular shop or office will work. Two units on the same stretch can differ in visibility, access, parking, permitted use and the kind of customers who pass by.",
+          "If you are searching for a shop for rent on Porwal Road or commercial property in Lohegaon, start with the needs of your business. A walk-in retailer may value a visible entrance and passing pedestrians. A professional office may care more about a clear address, quiet interiors, reliable access and a practical layout. Compare the unit and its lease, not only the pin on a map.",
+        ],
+      },
+      {
+        heading: "Which stretches may see steadier footfall?",
+        body: [
+          "Rather than assuming one exact stretch has steady footfall, look for the local reasons people would pass and stop there. Road-facing units close to occupied housing entrances, everyday shops, clinics, schools or a well-used junction may have more natural visibility than a unit tucked inside a quiet lane. A corner or easy-to-spot frontage can help people notice a business, while a busy road with difficult stopping or crossing may make access harder.",
+          "Treat those as signals to investigate, not proof of customer numbers. Home Craft does not have verified pedestrian-count data for each Porwal Road stretch. Visit the exact frontage at the times your customers are likely to come, and observe whether people can see, reach and enter the unit comfortably.",
+        ],
+        list: [
+          "Main-road frontage: check sightlines, signage permission, safe entry and whether vehicles can pause nearby.",
+          "Junctions and turning points: observe visibility from each approach and whether traffic or parked vehicles block the shopfront.",
+          "Residential clusters and daily-needs pockets: note nearby occupied buildings and the businesses people already visit.",
+          "Quieter interior lanes: compare lower passing visibility with easier access, less noise or a more suitable office setting.",
+        ],
+      },
+      {
+        heading: "Choose the space type around the business",
+        body: [
+          "The phrase office space Porwal Road Pune can describe very different premises. Confirm how the space is approved and whether the building and owner permit your intended activity before you negotiate a deposit.",
+        ],
+        subsections: [
+          {
+            heading: "Retail shops",
+            body: [
+              "A shop usually depends on being easy to notice and enter. Check frontage width, display opportunities, customer access, storage, power supply and washroom arrangements. Ask whether signs, shutters, deliveries and operating hours have building or society rules. A low quoted rent is not useful if the layout cannot support your business.",
+            ],
+          },
+          {
+            heading: "Showrooms",
+            body: [
+              "A showroom may need a larger clear floor area, a strong display frontage, customer parking or a loading arrangement. Confirm the usable area in writing and inspect columns, floor condition, ceiling height and electrical capacity. Clarify who pays for fit-out work and what must be restored when the lease ends.",
+            ],
+          },
+          {
+            heading: "Offices",
+            body: [
+              "An office can work in a quieter commercial building or an appropriate mixed-use property. Check lift access where relevant, visitor directions, internet options, power backup, washrooms and common-area maintenance. Ask whether the building accepts your type of business and whether employees or clients have practical access throughout your working hours.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Compare rent on the same basis",
+        body: [
+          "For a shop for rent on Porwal Road, ask the owner or agent to state the rent as [RENT RANGE] per sq ft and identify the area used for that calculation. A quote based on carpet area cannot be compared directly with one based on built-up or chargeable area. Request the measured area, monthly base rent and every additional recurring charge in writing.",
+          "Then compare the full occupancy cost: base rent, maintenance, taxes or utility charges passed to the tenant, deposit, fit-out expenses and any parking fee. Confirm whether each figure includes applicable taxes. Do not rely on a verbal estimate or assume that a listing's headline rent covers every charge.",
+        ],
+        table: {
+          headers: ["Lease item", "Ask before agreeing", "Write into the agreement"],
+          rows: [
+            ["Rent and area", "Is rent quoted per carpet, built-up or chargeable sq ft?", "Area basis, monthly rent and payment date"],
+            ["Lock-in period", "When can either side end the lease, and what happens on early exit?", "Lock-in, notice period and exit conditions"],
+            ["Rent escalation", "When can rent change, and how is the change calculated?", "Timing and exact escalation method or [CONFIRM]"],
+            ["Maintenance", "Which common-area and building charges are separate?", "Charge responsibility and how changes are communicated"],
+            ["Deposit", "How much is due, when is it returned, and what deductions apply?", "Amount, refund timing and permitted deductions"],
+            ["Fit-out and repairs", "Who approves work and pays for repairs or restoration?", "Approvals, ownership of improvements and handover condition"],
+          ],
+        },
+      },
+      {
+        heading: "Site-visit checklist before you sign",
+        body: [
+          "Visit the exact premises rather than relying only on photographs. If possible, return at different times and on different types of days. Note what you see instead of accepting broad claims about guaranteed footfall, customer volume or future demand.",
+        ],
+        list: [
+          "Stand at the road and check whether your sign and entrance are visible from both directions.",
+          "Observe pedestrians, stopping vehicles, nearby businesses and how customers would safely reach the door.",
+          "Measure the usable area and compare it with the area stated in the rent quote and draft lease.",
+          "Test doors, shutters, lights, water, drainage, ventilation, mobile signal and available power points.",
+          "Check washroom access, parking, deliveries, waste handling, loading and building access hours.",
+          "Ask for the building's permitted-use rules, signage rules, maintenance details and fit-out approvals.",
+          "Photograph existing damage and agree on the condition in which the unit will be handed over.",
+          "Request the draft agreement and review every charge, deposit, lock-in, escalation and exit clause before paying.",
+        ],
+      },
+      {
+        heading: "Check authority and permitted use",
+        body: [
+          "Before paying a token or deposit, confirm that the person signing can legally lease the premises. Ask to see ownership or authority documents, the building's approved use and any written permissions relevant to your business. Confirm who is responsible for property-related dues and whether the premises can be used for your specific activity. For legal or regulatory questions, have a qualified local professional review the documents; do not treat a broker's verbal assurance as a substitute.",
+          "Keep the signed agreement, payment receipts, inventory of fixtures and handover photographs together. Record who holds keys, how repairs are reported, how utilities are billed and what notice is needed before leaving. A clear paper trail can prevent disagreements later.",
+        ],
+      },
+      {
+        heading: "Shortlist with your operating needs in mind",
+        body: [
+          "A suitable commercial property in Lohegaon is not simply the unit with the lowest asking rent or the busiest-looking road. Match the space to your customers, daily operations, usable area, access and total cost. For retail, spend time observing the frontage. For an office, test the route for staff and visitors. For a showroom, check display, delivery and parking needs before discussing fit-out.",
+          "Home Craft can help you discuss a property search around Porwal Road and nearby Lohegaon. Share the business type, preferred space, timing and rent budget you want to confirm. We can help compare the available details and questions to ask; final terms and approvals should be verified directly with the owner and relevant professionals.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I compare shop rent on Porwal Road?",
+        answer:
+          "Ask for [RENT RANGE] per sq ft, the area basis, monthly base rent, maintenance and other charges. Compare only quotes that use the same area measure, then review the deposit and lease terms.",
+      },
+      {
+        question: "Which Porwal Road location is best for steady footfall?",
+        answer:
+          "There is no verified pedestrian-count data for each stretch in this guide. Inspect the exact unit near its likely customer routes, and visit at different times to assess visibility, access and real activity yourself.",
+      },
+      {
+        question: "Which lease terms should I check for an office or shop?",
+        answer:
+          "Review the rent and area basis, lock-in, notice and exit terms, rent escalation, maintenance, deposit refund, permitted use, fit-out approvals and repair responsibilities before signing.",
+      },
+    ],
+    internalLinks: [
+      { kind: "listings", label: "Browse Home Craft property listings" },
+      { kind: "area", label: "Read the Dhanori Road and Lohegaon area guide" },
+      { kind: "contact", label: "Contact Home Craft about a commercial search" },
+    ],
+    closingCta:
+      "Have a question about this area? Call Home Craft on 084849 47570 or visit homecraft.co.in.",
   },
 ];
 

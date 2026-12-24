@@ -5,6 +5,7 @@ import { Reveal } from "@/components/landor/Reveal";
 import { SiteFooter } from "@/components/landor/SiteFooter";
 import { ContactButtons } from "@/components/landor/ContactButtons";
 import { POSTS, getPost, type Post } from "@/data/posts";
+import servicesCommercial from "@/assets/services-commercial.jpg";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
