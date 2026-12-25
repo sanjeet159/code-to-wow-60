@@ -5,7 +5,6 @@ import { Reveal } from "@/components/landor/Reveal";
 import { SiteFooter } from "@/components/landor/SiteFooter";
 import { ContactButtons } from "@/components/landor/ContactButtons";
 import { POSTS, getPost, type Post } from "@/data/posts";
-import servicesCommercial from "@/assets/services-commercial.jpg";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -23,11 +22,17 @@ export const Route = createFileRoute("/blog/$slug")({
     const url = `https://www.homecraft.co.in/blog/${params.slug}`;
     const image = `https://www.homecraft.co.in${post.img}`;
     const wordCount = post.sections.reduce(
-      (n, s) => n + s.body.join(" ").split(/\s+/).length + (s.list?.join(" ").split(/\s+/).length ?? 0),
+      (n, s) =>
+        n +
+        s.body.join(" ").split(/\s+/).length +
+        (s.list?.join(" ").split(/\s+/).length ?? 0) +
+        (s.subsections?.reduce((count, subsection) => count + subsection.body.join(" ").split(/\s+/).length, 0) ?? 0) +
+        (s.table?.rows.flat().join(" ").split(/\s+/).length ?? 0),
       0,
-    );
-    const published = "2026-08-01";
-    const modified = "2026-10-18";
+    ) + (post.faqs?.reduce((count, faq) => count + `${faq.question} ${faq.answer}`.split(/\s+/).length, 0) ?? 0);
+    const hasExistingDateMetadata = post.slug !== "porwal-road-commercial-shops-offices-guide";
+    const published = hasExistingDateMetadata ? "2026-08-01" : undefined;
+    const modified = hasExistingDateMetadata ? "2026-10-18" : undefined;
     return {
       meta: [
         { title },
@@ -41,8 +46,8 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:image", content: image },
         { property: "og:site_name", content: "Home Craft Real Estate" },
         { property: "og:locale", content: "en_IN" },
-        { property: "article:published_time", content: published },
-        { property: "article:modified_time", content: modified },
+        ...(published ? [{ property: "article:published_time", content: published }] : []),
+        ...(modified ? [{ property: "article:modified_time", content: modified }] : []),
         { property: "article:section", content: post.cat },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
@@ -64,8 +69,8 @@ export const Route = createFileRoute("/blog/$slug")({
                 articleSection: post.cat,
                 inLanguage: "en-IN",
                 wordCount,
-                datePublished: published,
-                dateModified: modified,
+                ...(published ? { datePublished: published } : {}),
+                ...(modified ? { dateModified: modified } : {}),
                 author: { "@type": "Organization", name: "Home Craft Real Estate", url: "https://www.homecraft.co.in" },
                 publisher: {
                   "@type": "Organization",
@@ -76,6 +81,18 @@ export const Route = createFileRoute("/blog/$slug")({
                 mainEntityOfPage: url,
                 about: post.keyword,
               },
+              ...(post.faqs?.length
+                ? [
+                    {
+                      "@type": "FAQPage",
+                      mainEntity: post.faqs.map((faq) => ({
+                        "@type": "Question",
+                        name: faq.question,
+                        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                      })),
+                    },
+                  ]
+                : []),
               {
                 "@type": "BreadcrumbList",
                 itemListElement: [
@@ -172,6 +189,16 @@ function PostPage() {
                     {para}
                   </p>
                 ))}
+                {s.subsections?.map((subsection) => (
+                  <section key={subsection.heading} className="mt-8">
+                    <h3 className="font-display text-xl leading-snug lg:text-2xl">{subsection.heading}</h3>
+                    {subsection.body.map((para) => (
+                      <p key={para} className="mt-4 leading-relaxed text-muted-foreground">
+                        {para}
+                      </p>
+                    ))}
+                  </section>
+                ))}
                 {s.list && (
                   <ul className="mt-6 space-y-3 rounded-2xl border border-border bg-card p-6">
                     {s.list.map((item) => (
@@ -182,10 +209,81 @@ function PostPage() {
                     ))}
                   </ul>
                 )}
+                {s.table && (
+                  <div className="mt-6 overflow-x-auto rounded-2xl border border-border">
+                    <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+                      <thead className="bg-secondary">
+                        <tr>
+                          {s.table.headers.map((header) => (
+                            <th key={header} scope="col" className="px-4 py-3 font-medium text-foreground">
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {s.table.rows.map((row) => (
+                          <tr key={row[0]} className="border-t border-border align-top">
+                            {row.map((cell, cellIndex) => (
+                              <td key={`${row[0]}-${cellIndex}`} className="px-4 py-3 leading-relaxed text-muted-foreground">
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </Reveal>
             ))}
 
-            <nav aria-label="Featured properties" className="mt-4 rounded-2xl border border-border bg-card p-6 lg:p-8">
+            {post.internalLinks && (
+              <nav aria-label="Related Home Craft pages" className="mb-12 rounded-2xl border border-border bg-card p-6 lg:p-8">
+                <p className="text-xs uppercase tracking-widest text-accent">Explore related pages</p>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+                  {post.internalLinks.map((internalLink) => (
+                    <li key={internalLink.kind}>
+                      {internalLink.kind === "area" ? (
+                        <Link
+                          to="/blog/$slug"
+                          params={{ slug: "Dhanori-road-lohegaon-property-guide" }}
+                          className="text-sm text-muted-foreground underline-offset-4 hover:text-accent hover:underline"
+                        >
+                          {internalLink.label}
+                        </Link>
+                      ) : (
+                        <Link
+                          to="/"
+                          hash={internalLink.kind === "listings" ? "projects" : "contact"}
+                          className="text-sm text-muted-foreground underline-offset-4 hover:text-accent hover:underline"
+                        >
+                          {internalLink.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+
+            {post.faqs?.length ? (
+              <section aria-labelledby="article-faq-heading" className="mb-12">
+                <h2 id="article-faq-heading" className="font-display text-2xl leading-snug lg:text-3xl">
+                  Frequently asked questions
+                </h2>
+                <div className="mt-6 divide-y divide-border rounded-2xl border border-border bg-card px-6">
+                  {post.faqs.map((faq) => (
+                    <div key={faq.question} className="py-5">
+                      <h3 className="font-medium">{faq.question}</h3>
+                      <p className="mt-2 leading-relaxed text-muted-foreground">{faq.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {!post.internalLinks && <nav aria-label="Featured properties" className="mt-4 rounded-2xl border border-border bg-card p-6 lg:p-8">
               <p className="text-xs uppercase tracking-widest text-accent">Featured properties in Pune</p>
               <ul className="mt-4 grid gap-3 sm:grid-cols-3">
                 {[
@@ -205,18 +303,21 @@ function PostPage() {
                   </li>
                 ))}
               </ul>
-            </nav>
+            </nav>}
 
             <div className="mt-4 rounded-3xl bg-surface-dark p-8 text-surface-dark-foreground lg:p-12">
               <p className="eyebrow-light">Talk to Home Craft</p>
               <h3 className="mt-4 font-display text-2xl leading-snug lg:text-3xl">
-                Want this checked for a specific property?
+                {post.closingCta ? "Need help with a commercial space?" : "Want this checked for a specific property?"}
               </h3>
-              <p className="mt-4 max-w-xl text-white/60">
-                Share the details and our Pune desk will review the paperwork, pricing and locality
-                with you — no obligation.
-              </p>
+              {!post.closingCta && (
+                <p className="mt-4 max-w-xl text-white/60">
+                  Share the details and our Pune desk will review the paperwork, pricing and locality
+                  with you — no obligation.
+                </p>
+              )}
               <ContactButtons tone="dark" size="lg" className="mt-8" />
+              {post.closingCta && <p className="mt-6 text-sm text-white/80">{post.closingCta}</p>}
             </div>
           </div>
         </article>
